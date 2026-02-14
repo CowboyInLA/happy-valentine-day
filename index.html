@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Sam</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #1a0a0a;
+            --card-bg: rgba(45, 22, 22, 0.95);
+            --text-main: #ffffff;
+            --accent-color: #f3e5ab;
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            background-color: var(--bg-color);
+            font-family: 'Serif', 'Times New Roman', serif;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden; color: var(--text-main);
+        }
+
+        .page {
+            position: absolute; text-align: center;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%; display: flex; flex-direction: column; align-items: center; z-index: 10;
+        }
+
+        .hidden { opacity: 0; pointer-events: none; transform: scale(0.9) translateY(20px); }
+
+        .heart-icon { font-size: 50px; color: var(--accent-color); margin-bottom: 20px; }
+
+        .btn-lanjut {
+            background-color: var(--accent-color); color: var(--bg-color);
+            border: none; padding: 12px 40px; border-radius: 25px;
+            font-size: 1rem; font-weight: bold; cursor: pointer;
+            transition: 0.3s; margin-top: 20px;
+        }
+
+        .btn-lanjut:hover { transform: scale(1.1); box-shadow: 0 0 15px rgba(243,229,171,0.3); }
+
+        .btn-tidak {
+            background-color: #8b4545; color: var(--text-main);
+            border: none; padding: 12px 40px; border-radius: 25px;
+            font-size: 1rem; font-weight: bold; cursor: pointer;
+            transition: all 0.3s; margin-left: 10px;
+            position: relative;
+        }
+
+        .btn-tidak:hover { transform: scale(1.1); box-shadow: 0 0 15px rgba(139,69,69,0.3); }
+
+        /* Halaman Galeri */
+        .gallery-container {
+            display: flex; gap: 15px; overflow-x: auto; overflow-y: hidden; padding: 20px;
+            width: 90%; scroll-behavior: smooth;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE dan Edge */
+        }
+        .gallery-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+        .gallery-item {
+            min-width: 250px; height: 350px; background-size: cover;
+            background-position: center; border-radius: 15px;
+            border: 2px solid rgba(243, 229, 171, 0.3); flex-shrink: 0;
+        }
+        .label-kenangan {
+            margin-top: 20px; font-style: italic; border: 1px solid var(--accent-color);
+            padding: 8px 25px; border-radius: 20px; color: var(--accent-color);
+        }
+
+        /* Halaman Penutup */
+        .card {
+            background-color: var(--card-bg); padding: 40px; border-radius: 20px;
+            max-width: 500px; margin: 0 20px; border: 1px solid rgba(243, 229, 171, 0.2);
+        }
+
+        .bg-heart {
+            position: absolute; color: rgba(243, 229, 171, 0.1);
+            pointer-events: none; animation: float linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(110vh); opacity: 0.8; }
+            to { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Audio -->
+    <audio id="mySong" loop muted>
+        <source src="./audio/AkuAdaUntukmu.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="page1" class="page">
+        <div class="heart-icon">❤</div>
+        <h1>Hai Sayang</h1>
+        <p>Mau lanjut ga nih?</p>
+        <div style="display: flex; justify-content: center; align-items: center;">
+            <button class="btn-lanjut" onclick="toPage2()">Lanjut</button>
+            <button class="btn-tidak" id="btnTidak" onmouseover="moveButton(event)">Ngga</button>
+        </div>
+    </div>
+
+    <div id="page2" class="page hidden">
+        <div class="card">
+            <div class="heart-icon">❤</div>
+            <h2 style="color: var(--accent-color);">Selamat Hari Valentine, Sayang</h2>
+            <p style="text-align: center; line-height: 1.6;">
+            "Aku cuma mau bilang terima kasih karena sudah jadi orang yang paling percaya sama aku, bahkan di saat aku sendiri ragu. Kehadiran kamu bukan cuma pelengkap, tapi penyemangat terbesarku. Semoga kita bisa terus saling menjaga dan tumbuh bareng selamanya. I love you more than words can say."            </p>
+            <button class="btn-lanjut" onclick="toPage3()">Lanjut</button>
+        </div>
+    </div>
+
+    <div id="page3" class="page hidden">
+        <div class="gallery-container">
+            <div class="gallery-item" style="background-image: url('./images/1.jpeg');"></div>
+            <div class="gallery-item" style="background-image: url('./images/2.jpeg');"></div>
+            <div class="gallery-item" style="background-image: url('./images/3.jpeg');"></div>
+            <div class="gallery-item" style="background-image: url('./images/4.jpeg');"></div>
+            <div class="gallery-item" style="background-image: url('./images/5.jpeg');"></div>
+            <div class="gallery-item" style="background-image: url('./images/6.png');"></div>
+            <div class="gallery-item" style="background-image: url('./images/7.jpeg');"></div>
+            <div class="gallery-item" style="background-image: url('./images/8.jpeg');"></div>       
+        </div>
+        <div class="label-kenangan">Kenangan indah kita bersama...</div>
+        <button class="btn-lanjut" onclick="toPage4()">Lanjut</button>
+    </div>
+
+    <div id="page4" class="page hidden">
+        <div class="heart-icon">❤</div>
+        <h1 style="color: var(--accent-color);">Terima Kasih, Sayang</h1>
+        <p style="max-width: 400px;">
+            Kamu adalah alasan aku tersenyum setiap hari. Setiap momen bersamamu adalah kenangan yang akan selalu aku jaga di hati.
+        </p>
+        <p style="font-style: italic; margin-top: 20px;">I love you, always and forever ❤</p>
+    </div>
+
+    <script>
+        const song = document.getElementById("mySong");
+        const START_TIME = 39; // 39 detik
+        const END_TIME = 87; // 1 menit 27 detik
+
+        function moveButton(event) {
+            const btn = document.getElementById('btnTidak');
+            const randomX = Math.random() * 200 - 100;
+            const randomY = Math.random() * 200 - 100;
+            btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        function toPage2() { 
+            song.muted = false;
+            song.currentTime = START_TIME;
+            song.play();
+            switchPage('page1', 'page2'); 
+        }
+
+        // Check if audio exceeds end time
+        song.addEventListener('timeupdate', function() {
+            if (song.currentTime >= END_TIME) {
+                song.pause();
+                song.currentTime = START_TIME;
+            }
+        });
+        function toPage3() { switchPage('page2', 'page3'); }
+        function toPage4() { 
+            switchPage('page3', 'page4');
+            launchConfetti();
+        }
+
+        function switchPage(oldId, newId) {
+            document.getElementById(oldId).classList.add('hidden');
+            document.getElementById(newId).classList.remove('hidden');
+        }
+
+        function launchConfetti() {
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 15 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+
+        // Auto scroll gallery with smooth looping
+        function autoScrollGallery() {
+            const gallery = document.querySelector('.gallery-container');
+            if (gallery) {
+                const items = gallery.querySelectorAll('.gallery-item');
+                const itemWidth = items[0].offsetWidth + 15; // Include gap
+                
+                // Duplicate items for infinite scroll effect
+                const clonedItems = Array.from(items).map(item => item.cloneNode(true));
+                clonedItems.forEach(item => gallery.appendChild(item));
+                
+                let scrollAmount = 0;
+                const maxScroll = itemWidth * items.length;
+                
+                setInterval(() => {
+                    scrollAmount += 2;
+                    gallery.scrollLeft = scrollAmount % maxScroll;
+                }, 50);
+            }
+        }
+        
+        // Start auto scroll when page3 is shown
+        const originalToPage3 = toPage3;
+        toPage3 = function() {
+            originalToPage3();
+            autoScrollGallery();
+        };
+    </script>
+</body>
+</html>
